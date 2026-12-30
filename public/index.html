@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f6fc;
+      padding: 20px;
+    }
+
+    .box {
+      max-width: 320px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #1a4fa0;
+    }
+
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px;
+      margin: 6px 0;
+    }
+
+    button {
+      background: #1a4fa0;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #result {
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Bill Calculator</h2>
+
+    <label for="price">Price (₹)</label>
+    <input id="price" type="number" min="1">
+
+    <label for="quantity">Quantity</label>
+    <input id="quantity" type="number" min="1">
+
+    <button id="calc" type="button">Calculate</button>
+
+    <p id="result" aria-live="polite"></p>
+  </div>
+
+  <script>
+    document.getElementById('calc').addEventListener('click', async () => {
+      const params = new URLSearchParams({
+        price: document.getElementById('price').value,
+        quantity: document.getElementById('quantity').value
+      });
+
+      const result = document.getElementById('result');
+
+      try {
+        const response = await fetch('/api/bill?' + params);
+        const data = await response.json();
+
+        result.textContent = response.ok
+          ? `₹${data.subtotal} + GST ₹${data.gst} = ₹${data.total}`
+          : data.error;
+      } catch {
+        result.textContent = 'Server not reachable';
+      }
+    });
+  </script>
+</body>
+</html>
