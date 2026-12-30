@@ -1,5 +1,5 @@
 // Business logic is kept separate so that it can be unit tested
-const GST_RATE = 0.05;
+const GST_RATE = 0.5;
 
 function calculateBill(price, quantity) {
   if (!Number.isFinite(price) || price <= 0) {
